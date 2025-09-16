@@ -4,13 +4,96 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px;
+        }
+        h1 {
+            color: #ff6200;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 0 2px 4px rgba(255, 98, 0, 0.3);
+        }
+        form {
+            background: linear-gradient(135deg, #2a2a2a 0%, #333333 100%);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid #ff6200;
+        }
+        textarea {
+            width: 95%;
+            height: 150px;
+            background-color: #3a3a3a;
+            color: #ffffff;
+            border: 2px solid #ff6200;
+            border-radius: 12px;
+            padding: 15px;
+            resize: vertical;
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #ff8533;
+            box-shadow: 0 0 8px rgba(255, 133, 51, 0.5);
+        }
+        input[type="checkbox"] {
+            accent-color: #ff6200;
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+        }
+        label {
+            color: #ffffff;
+            font-size: 16px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+        label:hover {
+            color: #ff8533;
+        }
+        button {
+            background: linear-gradient(135deg, #ff6200 0%, #ff8533 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+            margin-top: 15px;
+            display: block;
+            width: 100%;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 133, 51, 0.5);
+        }
+    </style>
 </head>
 <body>
-    <h1>hai....{{name}}</h1>
+    <h1>FORMAT THE TEXT</h1>
     <form action="analayse" method="GET">
-        <textarea style="width: 528px; height: 141px;" name="text"></textarea><br>
-        Remove puncations<input type="checkbox" name="checkbox"/><br>
-        Capital<input type="checkbox" name="capital_option"/><br>
+        <textarea name="text"></textarea><br>
+        <label><input type="checkbox" name="checkbox"/> Remove punctuation</label><br>
+        <label><input type="checkbox" name="capital_option"/> Capitalize</label><br>
+        <label><input type="checkbox" name="lower_option"/> Lowercase</label><br>
         <button type="submit">Submit</button>
     </form>
 </body>

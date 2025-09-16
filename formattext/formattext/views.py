@@ -14,6 +14,7 @@ def analayse(request):
         
         removepun=request.GET.get('checkbox',"off")
         capital_option = request.GET.get('capital_option', 'off') 
+        lower_option=request.GET.get('lower_option','off')
 
         pun="""!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~"""
         
@@ -25,6 +26,10 @@ def analayse(request):
 
         if capital_option=='on':
             anaysed=anaysed.upper()
+
+
+        if lower_option=='on':
+            anaysed=anaysed.lower()
 
 
         context={
